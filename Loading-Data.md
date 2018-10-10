@@ -1,4 +1,4 @@
-ikodaSparse data is stored in file systems as three separate files:
+ikodaSparse data is stored in file systems as three separate files. These files are opened with one method call (not three):
 
 *A libsvm file:*
 
@@ -21,7 +21,12 @@ life sciences,42.0<br>
 nursing,4.0<br>
 business,16.0<br>
 
-Naming conventions are important:
+**Naming conventions are important:**
+
 On Hadoop, the three data sources must have the same file name and must use the following suffixes e.g., `mydata`, `mydata-columnMap` and `mydata-targetMap`
 
 When opened from a local file system, the data must also include Windows friendly suffixes `.libsvm` for the sparseData and `.txt` for the two maps. e.g., `mydata.libsvm`, `mydata-columnMap.txt` and `mydata-targetMap.txt`
+
+
+## Examples:
+### Loading from local file system:
