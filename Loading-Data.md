@@ -37,3 +37,5 @@ When opened from a local file system, the data must also include Windows friendl
         case true=> tryToOpen.get
         case false => throw new IKodaMLException(tryToOpen.failed.get.getMessage)
       }
+
+### Loading from Hadoop:
