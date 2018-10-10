@@ -1,4 +1,4 @@
-ikodaSparse data is stored in file systems as three separate files. These files are opened with one method call (not three):
+ikodaSparse data is stored in file systems as three separate files. However, these files are opened with one method call (not three). The files are:
 
 *A libsvm file:*
 
@@ -30,3 +30,11 @@ When opened from a local file system, the data must also include Windows friendl
 
 ## Examples:
 ### Loading from local file system:
+      
+      val t=RDDLabeledPoint.loadLibSvmLocal( "./unitTestInput/lltiny.libsvm")
+      val sparse2:RDDLabeledPoint=t.isSuccess match
+      {
+        case true=> t.get
+        case false => logger.error(t.failed.get.getMessage,t.failed.get)
+          throw new IKodaMLException(t.failed.get.getMessage)
+      }
