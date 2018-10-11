@@ -2,17 +2,17 @@
 A primary purpose of ikodaSparse is to map column names and text labels to sparse data.
 
 Assuming that<br>
-&nbsp;&nbsp; `val myData:RDDLabeledPoint = RDDLabeledPoint.loadLibSvm("/pathtodata/data.libsvm")`
+      val myData:RDDLabeledPoint = RDDLabeledPoint.loadLibSvm("/pathtodata/data.libsvm")
 
 Get a column name from a column index:<br>
-&nbsp;&nbsp;`val colName:String=myData.getColumnName(3)`<br>
+      val colName:String=myData.getColumnName(3)
 
-Get a label/target name from a numeric label value<br>
-&nbsp;&nbsp;`val labelName:String=myData.getTargetName(9.0)`<br>
+Get a label/target name from a numeric label value
+      val labelName:String=myData.getTargetName(9.0)
 
 Conversely:<br>
-&nbsp;&nbsp;`val colIdx:Int=myData.getColumnIndex("myColName")`<br>
-&nbsp;&nbsp;`val label:Double=myData.getTargetIndiex("myLabel")`
+      val colIdx:Int=myData.getColumnIndex("myColName")
+      val label:Double=myData.getTargetIndiex("myLabel")
 
 It is also possible to retrieve all columns as a Map and all labels as a Map (see api for details).
 
