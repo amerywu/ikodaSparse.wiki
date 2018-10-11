@@ -55,4 +55,4 @@ This returns:
 > 0.009&nbsp;&nbsp;&nbsp;15&nbsp;&nbsp;&nbsp;Herb<br>
 > 0.008&nbsp;&nbsp;&nbsp;21&nbsp;&nbsp;&nbsp;Tea<br>
 
-Which is a lot more useful than knowing features 5 and 12 cluster together.
+Which is a lot more useful than knowing features 25 and 12 cluster together.
