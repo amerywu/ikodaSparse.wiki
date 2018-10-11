@@ -1,3 +1,4 @@
+### Mapping Data
 A primary purpose of ikodaSparse is to map column names and text labels to sparse data.
 
 Assuming that<br>
@@ -15,7 +16,7 @@ Conversely:<br>
 
 It is also possible to retrieve all columns as a Map and all labels as a Map (see api for details).
 
-### Application:
+### Example Use:
 This is useful when generating reports on data analysis. For example, when running a k-means analysis:
 
 RDDLabeledPoint can convert the data to a Dataset for k-means analysis
