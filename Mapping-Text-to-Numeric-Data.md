@@ -21,12 +21,12 @@ This is useful when generating reports on data analysis. For example, when runni
 
 RDDLabeledPoint can convert the data to a Dataset for k-means analysis
 
-&nbsp;&nbsp;`val dataForKmeansAnalysis:DataSet=myData.transformRDDToDataFrame()`
+      val dataForKmeansAnalysis:DataSet=myData.transformRDDToDataFrame()`
 
 The analysis returns a model. The model is hard to understand unless we know what each column/feature represents.
 
       val kmeans = new org.apache.spark.ml.clustering.KMeans().setK(2)
-      val model = kmeans.fit(dataForKmeansAnalysis:DataSet)
+      val model = kmeans.fit(dataForKmeansAnalysis)
 
 The model results can be mapped to meaningful column/feature names:
     
