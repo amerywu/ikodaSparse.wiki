@@ -21,6 +21,6 @@ This is useful when generating reports on data analysis. For example, when runni
 RDDLabeledPoint can convert the data to a Dataset for k-means analysis<br>
 &nbsp;&nbsp;`val dataForKmeansAnalysis:DataSet=myData.transformRDDToDataFrame()`
 
-The analysis returns a model. Often the model is not interpretaboe by a human until the names of the key features in each cluster are retrieved.<br>
+The analysis returns a model. The model is not interpretable by a human unless we know what each column/feature represents.<br>
 &nbsp;&nbsp;`val kmeans = new org.apache.spark.ml.clustering.KMeans().setK(numClusters)`<br>
 &nbsp;&nbsp;`val model = kmeans.fit(dfIn).fit(dfIn)`
