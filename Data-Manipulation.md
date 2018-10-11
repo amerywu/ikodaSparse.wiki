@@ -41,4 +41,11 @@ Remove all duplicates:
 ### Manipulating Labels/Targets
 Two targets can be merged (perhaps because they have similar statistical properties).
 
-      val myNewData:Option[RDDLabeledPoint]=RDDLabeledPoint.removeDuplicateRows(myData)
+      val myNewData:Option[RDDLabeledPoint]=RDDLabeledPoint.mergeTarget(myData,3.0, 6.0)
+
+The label passed in as the second argument will changes to the label passed in as the third argument. Hence, in this case, all 3.0 labels become 6.0
+
+It is possible to change all targets except one, creating a dataset with two values, the focus target and OTHER.
+
+      val myNewData:Option[RDDLabeledPoint]=RDDLabeledPoint.dichotomizeTargetOrOther
+                                                            (myData,3.0, myData.getTargetName(3.0))
