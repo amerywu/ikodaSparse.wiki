@@ -32,7 +32,8 @@ Re-align column indices sequentially as follows:
 Remove all rows for specific categories as follows:
 
       val labelsToRemove:Seq[Double]=Seq(12.0,45.0)
-      val myNewData:Option[RDDLabeledPoint]=RDDLabeledPoint.removeRowsByLabels(myData,labelsToRemove)
+      val myNewData:Option[RDDLabeledPoint]=RDDLabeledPoint.removeRowsByLabels
+                                                            (myData,labelsToRemove)
 
 Remove all duplicates:
       
@@ -45,7 +46,15 @@ Two targets can be merged (perhaps because they have similar statistical propert
 
 The label passed in as the second argument will changes to the label passed in as the third argument. Hence, in this case, all 3.0 labels become 6.0
 
-It is possible to change all targets except one, creating a dataset with two values, the focus target and OTHER.
+Merge all targets except one, creating a dataset with two targets, the focus target and OTHER.
 
       val myNewData:Option[RDDLabeledPoint]=RDDLabeledPoint.dichotomizeTargetOrOther
                                                             (myData,3.0, myData.getTargetName(3.0))
+
+In some datasets, one category can be highly over-represented (i.e., one category has 100000 rows but another just 5000). For some analyses, you may want to even the proportion of rows per label/target so that all targets are more equally represented. 
+
+      val myNewData:Option[RDDLabeledPoint]=RDDLabeledPoint.evenProportionPerTarget(myData,3.0)
+
+This method randomly removes rows assigned to a given label if the count of rows for that label is greater than the median row count per label. 
+
+        
