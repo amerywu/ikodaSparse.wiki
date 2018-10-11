@@ -25,8 +25,8 @@ RDDLabeledPoint can convert the data to a Dataset for k-means analysis
 
 The analysis returns a model. The model is hard to understand unless we know what each column/feature represents.
 
-&nbsp;&nbsp;`val kmeans = new org.apache.spark.ml.clustering.KMeans().setK(numClusters)`<br>
-&nbsp;&nbsp;`val model = kmeans.fit(dfIn).fit(dfIn)`
+      val kmeans = new org.apache.spark.ml.clustering.KMeans().setK(2)
+      val model = kmeans.fit(dataForKmeansAnalysis:DataSet)
 
 The model results can be mapped to meaningful column/feature names:
     
