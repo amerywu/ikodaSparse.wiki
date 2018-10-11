@@ -31,8 +31,8 @@ When opened from a local file system, the data must also include Windows friendl
 ## Examples:
 ### Loading from local file system:
       
-      val tryToOpen=RDDLabeledPoint.loadLibSvmLocal( "./unitTestInput/lltiny.libsvm")
-      val sparse2:RDDLabeledPoint=t.isSuccess match
+      val tryToOpen:Try[RDDLabeledPoint]=RDDLabeledPoint.loadLibSvmLocal( "./unitTestInput/lltiny.libsvm")
+      val sparse2:RDDLabeledPoint=tryToOpen.isSuccess match
       {
         case true=> tryToOpen.get
         case false => throw new IKodaMLException(tryToOpen.failed.get.getMessage)
