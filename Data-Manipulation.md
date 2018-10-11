@@ -5,17 +5,20 @@ There is a range of data manipulation functions (see api for details). Here we p
 ### Removing columns
 Assuming that
 
-        val myData:RDDLabeledPoint = RDDLabeledPoint.loadLibSvm("/pathtodata/data.libsvm")
+        val myData:RDDLabeledPoint = RDDLabeledPoint.loadLibSvm
+                                                     ("/pathtodata/data.libsvm")
 
 There are two removeColumns methods. `removeColumnsDistributed` removes the columns from an RDD[LabeledPoint] on Spark executors (i.e., the process is distributed).
 
         val idxToRemoveSet:Set[Int]= Set(23,432,679)
-        val myNewData:Option[RDDLabeledPoint] = RDDLabeledPoint.removeColumnsDistributed(sparse0,idxSet))
+        val myNewData:Option[RDDLabeledPoint] = RDDLabeledPoint.removeColumnsDistributed
+                                                                (sparse0,idxSet))
 
 `removeColumns` collects the data to the Spark driver and then removes the columns. 
 
         val idxToRemoveSet:Set[Int]= Set(23,432,679)
-        val myNewData:Option[RDDLabeledPoint] = RDDLabeledPoint.removeColumns(sparse0,idxSet))
+        val myNewData:Option[RDDLabeledPoint] = RDDLabeledPoint.removeColumns(
+                                                                 sparse0,idxSet))
 
 In both functions, column indices are not re-aligned. If we remove column 7, then the data will have columns 5,6,8,9.
 
