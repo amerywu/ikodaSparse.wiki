@@ -24,8 +24,18 @@ In both functions, column indices are not re-aligned. If we remove column 7, the
 `removeColumnsDistributed` has an Boolean input parameter `failOnError`. If true, the function will fail (returning None) if a column flagged for removal does not exist in the dataset.
 
 ### Re-aligning Indices.
-It is possible to re-align column indices sequentially:
+Re-align column indices sequentially as follows:
 
       val myNewData:Option[RDDLabeledPoint]=RDDLabeledPoint.resetColumnIndices(myData)
+
+### Remove Rows
+Remove all rows for specific categories as follows:
+
+      val labelsToRemove:Seq[Double]=Seq(12.0,45.0)
+      val myNewData:Option[RDDLabeledPoint]=RDDLabeledPoint.removeRowsByLabels(labelsToRemove)
+
+Remove all duplicates:
+      
+      val myNewData:Option[RDDLabeledPoint]=RDDLabeledPoint.removeDuplicateRows()
 
 
