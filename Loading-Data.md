@@ -8,18 +8,18 @@ ikodaSparse data is stored in file systems as three separate files. However, the
 
 *A columnMap:*
 
-1,v_create<br>
-2,scenario<br>
-3,v_stimulate<br>
-4,v_extract<br>
+> 1,v_create<br>
+> 2,scenario<br>
+> 3,v_stimulate<br>
+> 4,v_extract<br>
 
 In this case, the first column/feature, represented by 1 in the libsvm file, is the verb "create"
 
 *A label/target/category map:*
 
-life sciences,42.0<br>
-nursing,4.0<br>
-business,16.0<br>
+> life sciences,42.0<br>
+> nursing,4.0<br>
+> business,16.0<br>
 
 **Naming conventions are important:**
 
