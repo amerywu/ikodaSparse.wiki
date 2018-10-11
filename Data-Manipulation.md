@@ -53,7 +53,7 @@ Merge all targets except one, creating a dataset with two targets, the focus tar
 
 In some datasets, one category can be highly over-represented (i.e., one category has 100000 rows but another just 5000). For some analyses, you may want to even the proportion of rows per label/target so that all targets are more equally represented. 
 
-      val myNewData:Option[RDDLabeledPoint]=RDDLabeledPoint.evenProportionPerTarget(myData,3.0)
+      val myNewData:Option[RDDLabeledPoint]=RDDLabeledPoint.evenProportionPerTarget(myData)
 
 This method randomly removes rows assigned to a given label if the count of rows for that label is greater than the median row count per label. 
 
