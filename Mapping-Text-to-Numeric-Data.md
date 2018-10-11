@@ -49,7 +49,7 @@ The model results can be mapped to meaningful column/feature names:
 This returns:
 
 > Weight   Index   Name<br>
-> 0.012    5       Maple<br>
+> 0.012    5        Maple<br>
 > 0.010    12      Donut<br>
 > &nbsp;<br>
 > 0.009    15      Herb<br>
