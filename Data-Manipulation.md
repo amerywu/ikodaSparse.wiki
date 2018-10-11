@@ -32,10 +32,13 @@ Re-align column indices sequentially as follows:
 Remove all rows for specific categories as follows:
 
       val labelsToRemove:Seq[Double]=Seq(12.0,45.0)
-      val myNewData:Option[RDDLabeledPoint]=RDDLabeledPoint.removeRowsByLabels(labelsToRemove)
+      val myNewData:Option[RDDLabeledPoint]=RDDLabeledPoint.removeRowsByLabels(myData,labelsToRemove)
 
 Remove all duplicates:
       
-      val myNewData:Option[RDDLabeledPoint]=RDDLabeledPoint.removeDuplicateRows()
+      val myNewData:Option[RDDLabeledPoint]=RDDLabeledPoint.removeDuplicateRows(myData)
 
+### Manipulating Labels/Targets
+Two targets can be merged (perhaps because they have similar statistical properties).
 
+      val myNewData:Option[RDDLabeledPoint]=RDDLabeledPoint.removeDuplicateRows(myData)
