@@ -43,11 +43,11 @@ The model results can be mapped to meaningful column/feature names:
 
 This returns:
 
-> Weight   Index   Name
-> 0.012    5       Maple
-> 0.010    12      Donut
-
-> 0.009    15      Herb
-> 0.008    21      Tea
+> Weight   Index   Name<br>
+> 0.012    5       Maple<br>
+> 0.010    12      Donut<br>
+> &nbsp;<br>
+> 0.009    15      Herb<br>
+> 0.008    21      Tea<br>
 
 Which is a lot more useful than knowing features 5 and 12 cluster together.
