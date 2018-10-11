@@ -18,10 +18,12 @@ It is also possible to retrieve all columns as a Map and all labels as a Map (se
 ### Application:
 This is useful when generating reports on data analysis. For example, when running a k-means analysis:
 
-RDDLabeledPoint can convert the data to a Dataset for k-means analysis<br>
+RDDLabeledPoint can convert the data to a Dataset for k-means analysis
+
 &nbsp;&nbsp;`val dataForKmeansAnalysis:DataSet=myData.transformRDDToDataFrame()`
 
-The analysis returns a model. The model is hard to understand unless we know what each column/feature represents.<br>
+The analysis returns a model. The model is hard to understand unless we know what each column/feature represents.
+
 &nbsp;&nbsp;`val kmeans = new org.apache.spark.ml.clustering.KMeans().setK(numClusters)`<br>
 &nbsp;&nbsp;`val model = kmeans.fit(dfIn).fit(dfIn)`
 
@@ -29,12 +31,12 @@ The model results can be mapped to meaningful column/feature names:
     
     
 
-    ```val results:Seq[String]=model.clusterCenters.toSeq.map{
+      val results:Seq[String]=model.clusterCenters.toSeq.map{
       clusterCenter =>
 
         clusterCenter.toSparse.indices.map {
           colIdx =>
-            s"${clusterCenter(colIdx)}\t $colIdx \t ${myData.getColumnName(colIdx)\n"}
+            s"${clusterCenter(colIdx)}\t $colIdx \t ${myData.getColumnName(colIdx)}\n"
         }.mkString("\n")
 
-    println("Weight\t Index\t Name" + results.mkString("\n"))```
+      println("Weight\t Index\t Name" + results.mkString("\n"))
