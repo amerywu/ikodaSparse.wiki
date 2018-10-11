@@ -51,9 +51,9 @@ When opened from a local file system, the data must also include Windows friendl
 You may have loaded data from a database or other source. This can be passed to RDDLabeledPoint as a `DataSet `of `org.apache.spark.ml.feature.LabeledPoint` and two Maps, one for columns heads and one for label names.
 
 
-          val tryToLoad:Try[RDDLabeledPoint] = RDDLabeledPoint.loadLibSvmFromHelper(labeledPointDs, columns, datadict, keyspace)
-          tryToLoad.isSuccess match
-            {
-            case true => Some(tryToLoad.get)
-            case false=> None
-          }
+       val tryToLoad:Try[RDDLabeledPoint] = RDDLabeledPoint.loadLibSvmFromHelper(labeledPointDs, columns, datadict, keyspace)
+       tryToLoad.isSuccess match
+       {
+          case true => Some(tryToLoad.get)
+          case false=> None
+       }
