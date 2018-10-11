@@ -31,11 +31,18 @@ When opened from a local file system, the data must also include Windows friendl
 ## Examples:
 ### Loading from local file system:
       
-      val tryToOpen:Try[RDDLabeledPoint]=RDDLabeledPoint.loadLibSvmLocal( "./unitTestInput/lltiny.libsvm")
+      val tryToOpen:Try[RDDLabeledPoint]=RDDLabeledPoint.loadLibSvmLocal( "./unitTestInput/mydata.libsvm")
       val sparse2:RDDLabeledPoint=tryToOpen.isSuccess match
       {
         case true=> tryToOpen.get
-        case false => throw new IKodaMLException(tryToOpen.failed.get.getMessage)
+        case false => ....
       }
 
 ### Loading from Hadoop:
+
+ val tryToOpen:Try[RDDLabeledPoint]=RDDLabeledPoint.loadLibSvm( "mydata", "hdfs://myHadoopPath")
+      tryToOpen.isSuccess match
+        {
+        case true => Some(tryToOpen.get)
+        case _ => .....
+        }
