@@ -55,6 +55,8 @@ In some datasets, one category can be highly over-represented (i.e., one categor
 
       val myNewData:Option[RDDLabeledPoint]=RDDLabeledPoint.evenProportionPerTarget(myData)
 
-This method randomly removes rows assigned to a given label if the count of rows for that label is greater than the median row count per label. 
+This method randomly removes rows assigned to a given label if the count of rows assigned to that label is greater than the median row count per label. 
+
+
 
         
