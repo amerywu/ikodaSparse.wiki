@@ -40,7 +40,7 @@ When opened from a local file system, the data must also include Windows friendl
 
 ### Loading from Hadoop:
 
- val tryToOpen:Try[RDDLabeledPoint]=RDDLabeledPoint.loadLibSvm( "mydata", "hdfs://myHadoopPath")
+      val tryToOpen:Try[RDDLabeledPoint]=RDDLabeledPoint.loadLibSvm( "mydata", "hdfs://myHadoopPath")
       tryToOpen.isSuccess match
         {
         case true => Some(tryToOpen.get)
