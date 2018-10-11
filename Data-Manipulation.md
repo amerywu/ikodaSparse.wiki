@@ -21,6 +21,7 @@ There are two removeColumns methods. `removeColumnsDistributed` removes the colu
                                                                  sparse0,idxSet))
 
 In both functions, column indices are not re-aligned. If we remove column 7, then the data will have columns 5,6,8,9.
+`removeColumnsDistributed` has an Boolean input parameter `failOnError`. If true, the function will fail (returning None) if a column flagged for removal does not exist in the dataset.
 
 Re-aligning data.
 
