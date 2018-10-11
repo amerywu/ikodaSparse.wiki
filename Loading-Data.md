@@ -58,9 +58,9 @@ You may have loaded data from a database or other source. This can be passed to 
           case false=> None
        }
 
-**Validation**
+### Validation
 All three of the above load methods include an optional argument that enforces validation. If the number of columns in the column map does not match the number of columns in the libsvm data, then the load function will fail.
 e.g., `RDDLabeledPoint.loadLibSvm( "mydata", "hdfs://myHadoopPath", true)`
 
-**Warning**
+### Warning
 The indices in every row of the libsvm must be in strictly ascending order or the load will fail.
