@@ -12,17 +12,20 @@ There are two removeColumns methods. `removeColumnsDistributed` removes the colu
 
         val idxToRemoveSet:Set[Int]= Set(23,432,679)
         val myNewData:Option[RDDLabeledPoint] = RDDLabeledPoint.removeColumnsDistributed
-                                                                (sparse0,idxSet))
+                                                                (myData,idxSet))
 
 `removeColumns` collects the data to the Spark driver and then removes the columns. 
 
         val idxToRemoveSet:Set[Int]= Set(23,432,679)
         val myNewData:Option[RDDLabeledPoint] = RDDLabeledPoint.removeColumns(
-                                                                 sparse0,idxSet))
+                                                                 myData,idxSet))
 
 In both functions, column indices are not re-aligned. If we remove column 7, then the data will have columns 5,6,8,9.
 `removeColumnsDistributed` has an Boolean input parameter `failOnError`. If true, the function will fail (returning None) if a column flagged for removal does not exist in the dataset.
 
-Re-aligning data.
+### Re-aligning Indices.
+It is possible to re-align column indices sequentially:
+
+      val myNewData:Option[RDDLabeledPoint]=RDDLabeledPoint.resetColumnIndices(myData)
 
 
