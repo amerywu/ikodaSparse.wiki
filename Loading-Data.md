@@ -6,7 +6,7 @@ ikodaSparse data is stored in file systems as three separate files. However, the
 > 42.0 151:1.0 415:1.0 907:1.0 9626:1.0<br>
 > 4.0 48:1.0 211:1.0 881:1.0 6957:1.0 12667:1.0 15066:1.0
 
-*A columnMap:*
+*A column/feature map:*
 
 > 1,v_create<br>
 > 2,scenario<br>
