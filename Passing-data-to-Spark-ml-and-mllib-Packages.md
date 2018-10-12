@@ -6,9 +6,11 @@ and also ...
 
 2.  to ensure that meaningful text is mapped to labels/targets and columns/features to allow for meaningful presentation of results once analysis is complete.
 
-ikodaSparse holds data in `org.apache.spark.ml.feature.LabeledPoint` format. It converts data into `org.apache.spark.mllib.regression.LabeledPoint` format and also into a `DataFrame`. Hence ikodaSparse is compatible with all versions of spark machine learning algorithms.
+ikodaSparse holds data in `org.apache.spark.ml.feature.LabeledPoint` format. 
+It converts data into `org.apache.spark.mllib.regression.LabeledPoint` format and also into a `DataFrame`. 
+Hence ikodaSparse is compatible with all versions of spark machine learning algorithms.
 
-The following code runs an older version of the Latent Dirichlet Allocation algorithm that requires an RDD of mllib LabeledPoint 
+The following code runs an older version of the Latent Dirichlet Allocation algorithm that requires an RDD of `org.apache.spark.mllib.regression.LabeledPoint`:
           
           val data:RDD[org.apache.spark.mllib.regression.LabeledPoint] = myData.convertToMLLibPackageRDD()
           val splits = data.randomSplit(Array(proportion, 1 - proportion))
@@ -20,7 +22,7 @@ The following code runs an older version of the Latent Dirichlet Allocation algo
           lda.setOptimizer("online")
           val model: LDAModel = lda.setK(topicCount).run(mappedRDD)
 
-The following utilizes a DataFrame to pass data to the Spark 2.3.2 version of k-means analysis.
+The following utilizes a DataFrame to pass data to the Spark 2.3.2 version of k-means analysis:
 
       val dfIn=myData.transformRDDToDataFrame()
       val kmeans = new org.apache.spark.ml.clustering.KMeans()
