@@ -12,7 +12,8 @@ The resulting row sums are passed into RDDLabeledPoint to run a computation on e
            _ / _.toDouble
        }
 
-       val myDataComputed::Option[RDDLabeledPoint]=RDDLabeledPoint.rowCellOnRowConstant( myData, _dividedBy, rowSumsMap)
+       val myDataComputed::Option[RDDLabeledPoint]=RDDLabeledPoint.rowCellOnRowConstant
+                                                                  ( myData, _dividedBy, rowSumsMap)
 
 In the above case, each active cell value is divided by the row sum for the given row.
 
