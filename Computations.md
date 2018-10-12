@@ -28,3 +28,13 @@ TF-IDF is a common preliminary step before conducting k means analysis. This pro
 
       val myDataTf = RDDLabeledPoint.termFrequencyNormalization(myData)
       val myDataTfIdf:Option[RDDLabeledPoint]=RDDLabeledPoint.inverseDocumentFrequency(myDataTf)
+
+### Other Convenience Methods
+
+`colStDevs `returns the standard deviation for the active cells of each column.
+
+      val colSumsMap: Map[Double, CellTuple] = RDDLabeledPoint.colStDevs(myData)
+
+`colMedian` returns the median value for the active cells of a column.
+
+      val colSumsMap: Map[Double, CellTuple] = RDDLabeledPoint.colMedian(myData)
