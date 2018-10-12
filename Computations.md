@@ -3,7 +3,7 @@ It should be stressed that ikodaSparse is not intended for advanced matrix compu
 ### An Example Computation
 The following returns a row sum for each row in the data.
 
-       val rowSumsMap: HashMap[Double, CellTuple] = RDDLabeledPoint.rowSums(sparse)
+       val rowSumsMap: HashMap[Double, CellTuple] = RDDLabeledPoint.rowSums(myData)
 
 The resulting row sums are passed into RDDLabeledPoint to run a computation on each active cell. 
 
@@ -12,13 +12,19 @@ The resulting row sums are passed into RDDLabeledPoint to run a computation on e
            _ / _.toDouble
        }
 
-       val sparseResult=RDDLabeledPoint.rowCellOnRowConstant( sparse, _dividedBy, rowSumsMap)
+       val myDataComputed::Option[RDDLabeledPoint]=RDDLabeledPoint.rowCellOnRowConstant( myData, _dividedBy, rowSumsMap)
 
 In the above case, each active cell value is divided by the row sum for the given row.
 
 Perform column operations in the same way:
 
-      val colSumsMap: Map[Int, CellTuple] = RDDLabeledPoint.colSums(sparse)
+      val colSumsMap: Map[Int, CellTuple] = RDDLabeledPoint.colSums(myData)
 
-      RDDLabeledPoint.columnCellOnColumnConstant( sparse,sparseNormalizeStep1._dividedBy, colSumsMap)
+      val myDataComputed::Option[RDDLabeledPoint]=RDDLabeledPoint.columnCellOnColumnConstant( myData,sparseNormalizeStep1._dividedBy, colSumsMap)
 
+### Term Frequency - Inverse Document Frequency (TF-IDF)
+
+TF-IDF is a common preliminary step before conducting k means analysis. This process is completed in two steps.
+
+      val myDataTf = RDDLabeledPoint.termFrequencyNormalization(myData)
+      val myDataTfIdf:Option[RDDLabeledPoint]=RDDLabeledPoint.inverseDocumentFrequency(myDataTf)
