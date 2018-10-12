@@ -10,6 +10,11 @@ ikodaSparse holds data in `org.apache.spark.ml.feature.LabeledPoint` format.
 It converts data into `org.apache.spark.mllib.regression.LabeledPoint` format and also into a `DataFrame`. 
 Hence ikodaSparse is compatible with all versions of spark machine learning algorithms.
 
+Assuming that;
+ 
+    val myData:RDDLabeledPoint = RDDLabeledPoint.loadLibSvm
+                                                 ("/pathtodata/data.libsvm")
+
 The following code runs an older version of the Latent Dirichlet Allocation algorithm that requires an RDD of `org.apache.spark.mllib.regression.LabeledPoint`:
           
           val data:RDD[org.apache.spark.mllib.regression.LabeledPoint] = myData.convertToMLLibPackageRDD()
