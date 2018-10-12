@@ -1,10 +1,10 @@
-The purpose of ikodaSparse is 
+The purpose of ikodaSparse is to
 
-1. to ease the process of cleaning, manipulating and modifying data before machine learning algorithms are applied 
+1. ease the process of cleaning, manipulating and modifying data before machine learning algorithms are applied 
 
 and also ...
 
-2.  to ensure that meaningful text is mapped to labels/targets and columns/features to allow for meaningful presentation of results once analysis is complete.
+2.  ensure that meaningful text is mapped to labels/targets and columns/features to allow for meaningful presentation of results once analysis is complete.
 
 ikodaSparse holds data in `org.apache.spark.ml.feature.LabeledPoint` format. <br>
 It converts data into `org.apache.spark.mllib.regression.LabeledPoint` format and also into a `DataFrame`. <br>
