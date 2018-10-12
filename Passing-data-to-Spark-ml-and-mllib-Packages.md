@@ -1,10 +1,12 @@
-The purpose of ikodaSparse is to ease the process of cleaning, manipulating and modifying data before machine learning algorithms are applied 
+The purpose of ikodaSparse is 
 
-and also
+1. to ease the process of cleaning, manipulating and modifying data before machine learning algorithms are applied 
 
-to ensure that meaningful text is mapped to labels/targets and columns/features to allow for meaningful presentation of results once analysis is complete.
+and also ...
 
-ikodaSparse holds data in org.apache.spark.ml.feature.LabeledPoint format. It converts data into org.apache.spark.mllib.regression.LabeledPoint format and also into a DataFrame. Hence ikodaSparse is compatible with all versions of spark machine learning algorithms.
+2.  to ensure that meaningful text is mapped to labels/targets and columns/features to allow for meaningful presentation of results once analysis is complete.
+
+ikodaSparse holds data in `org.apache.spark.ml.feature.LabeledPoint` format. It converts data into `org.apache.spark.mllib.regression.LabeledPoint` format and also into a `DataFrame`. Hence ikodaSparse is compatible with all versions of spark machine learning algorithms.
 
 The following code runs an older version of the Latent Dirichlet Allocation algorithm that requires an RDD of mllib LabeledPoint 
           
@@ -17,3 +19,15 @@ The following code runs an older version of the Latent Dirichlet Allocation algo
           val lda = new LDA()
           lda.setOptimizer("online")
           val model: LDAModel = lda.setK(topicCount).run(mappedRDD)
+
+The following utilizes a DataFrame to pass data to the Spark 2.3.2 version of k-means analysis.
+
+      val dfIn=myData.transformRDDToDataFrame()
+      val kmeans = new org.apache.spark.ml.clustering.KMeans()
+        .setK(numClusters)
+        .setFeaturesCol("features")
+        .setMaxIter(iterations)
+        .setInitMode("k-means||")
+        .setInitSteps(initSteps)
+        .setSeed(1L)
+      val model = kmeans.fit(dfIn)
