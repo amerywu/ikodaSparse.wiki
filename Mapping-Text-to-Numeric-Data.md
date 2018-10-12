@@ -16,7 +16,7 @@ Get a label/target name from a numeric label value
 Conversely:
 
       val colIdx:Int=myData.getColumnIndex("myColName")
-      val label:Double=myData.getTargetIndiex("myLabel")
+      val label:Double=myData.getTargetIndex("myLabel")
 
 It is also possible to retrieve all columns as a Map and all labels as a Map (see api for details).
 
@@ -27,7 +27,7 @@ RDDLabeledPoint can convert the data to a Dataset for k-means analysis
 
       val dataForKmeansAnalysis:DataSet=myData.transformRDDToDataFrame()`
 
-The analysis returns a model. The model is hard to understand unless we know what each column/feature represents.
+The analysis returns a model. The model is hard to understand. The data results only show that, say, features 25 and 12 had a high weight in cluster 1.  We still don't know what each column/feature represents.
 
       val kmeans = new org.apache.spark.ml.clustering.KMeans().setK(2)
       val model = kmeans.fit(dataForKmeansAnalysis)
