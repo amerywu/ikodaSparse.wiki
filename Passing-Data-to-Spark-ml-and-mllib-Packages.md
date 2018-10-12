@@ -6,8 +6,8 @@ and also ...
 
 2.  to ensure that meaningful text is mapped to labels/targets and columns/features to allow for meaningful presentation of results once analysis is complete.
 
-ikodaSparse holds data in `org.apache.spark.ml.feature.LabeledPoint` format. 
-It converts data into `org.apache.spark.mllib.regression.LabeledPoint` format and also into a `DataFrame`. 
+ikodaSparse holds data in `org.apache.spark.ml.feature.LabeledPoint` format. <br>
+It converts data into `org.apache.spark.mllib.regression.LabeledPoint` format and also into a `DataFrame`. <br>
 Hence ikodaSparse is compatible with all versions of spark machine learning algorithms.
 
 Assuming that;
