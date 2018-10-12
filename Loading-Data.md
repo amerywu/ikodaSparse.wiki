@@ -1,4 +1,6 @@
-ikodaSparse data is stored in file systems as three separate files. However, these files are opened with one method call (not three). The files are:
+ikodaSparse data is stored in file systems as three separate files. (Note, however, that these files are opened with one method call). 
+
+The files are:
 
 *A libsvm file:*
 
