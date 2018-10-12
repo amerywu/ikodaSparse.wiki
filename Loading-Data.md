@@ -54,12 +54,15 @@ You may have loaded data from a database or other source. This can be passed to 
 
 
        val tryToLoad:Try[RDDLabeledPoint] = RDDLabeledPoint.loadLibSvmFromHelper
-                                                (labeledPointDs, columnsMap, targetMap, keyspace)
+                                                (labeledPointDs, columnsMap, targetMap, name)
        tryToLoad.isSuccess match
        {
           case true => Some(tryToLoad.get)
           case false=> None
        }
+
+###Naming Data Sources
+The `name `parameter in `loadLibSvmFromHelper` simply provides an identifier for the data source (perhaps denoting the data's origin). All `RDDLabeledInstances `can also be named with the `setName `method
 
 ### Validation
 All three of the above load methods include an optional argument that enforces validation. If the number of columns in the column map does not match the number of columns in the libsvm data, then the load function will fail.
