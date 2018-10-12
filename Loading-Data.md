@@ -61,7 +61,7 @@ You may have loaded data from a database or other source. This can be passed to 
           case false=> None
        }
 
-###Naming Data Sources
+### Naming Data Sources
 The `name `parameter in `loadLibSvmFromHelper` simply provides an identifier for the data source (perhaps denoting the data's origin). All `RDDLabeledInstances `can also be named with the `setName `method
 
 ### Validation
