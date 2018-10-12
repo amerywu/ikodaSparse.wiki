@@ -1,12 +1,12 @@
 # ikodaSparse
 
-[[Loading Data]]
+1. [[Loading Data]]
 
-[[Mapping Text to Numeric Data]]
+1. [[Mapping Text to Numeric Data]]
 
-[[Data Manipulation]]
+1. [[Data Manipulation]]
 
-[[Computations]]
+1. [[Computations]]
 
-[[Passing data to Spark ml and mllib Packages]]
+1. [[Passing Data to Spark ml and mllib Packages]]
 
