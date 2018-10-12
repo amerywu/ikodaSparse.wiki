@@ -1,4 +1,4 @@
-There is a range of data manipulation functions (see api for details). Here we present some of the more commonly used functions:
+There are a range of data manipulation functions (see api for details). Here we present some of the more commonly used functions:
 
 
 
