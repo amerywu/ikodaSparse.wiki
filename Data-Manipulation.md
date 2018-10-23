@@ -61,7 +61,7 @@ This method randomly removes rows assigned to a given label if the count of rows
 ### Row Identifiers
 Typically, sparse data does not have a unique identifier for each row. 
 
-RDDLabeledPoint keeps a UUID with each row. While this does increase the memory footprint, the benefits are manifold. If the sparse data originated from a database, for example, the row id may be the primary key or compound primary key from the data source. This allows for much more detailed checking of results when running data analyses since the source data is fully traceable. Hence:
+RDDLabeledPoint keeps a UUID with each row. While this increases the memory footprint, the benefits are manifold. For example, the sparse data may have originated from a database. In this case,  the row id may be  set as the primary key or compound primary key from the data source. This allows for much more detailed checking of results when running data analyses. The source data is fully traceable. Hence:
 
        val dataWithRowIdsRDD[(LabeledPoint,Int,String)] = myData.sparseData
 
