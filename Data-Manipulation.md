@@ -45,7 +45,7 @@ Two targets can be merged (perhaps because they have similar statistical propert
 
       val myNewData:Option[RDDLabeledPoint]=RDDLabeledPoint.mergeTarget(myData,3.0, 6.0)
 
-The label passed in as the second argument will changes to the label passed in as the third argument. Hence, in this case, all 3.0 labels become 6.0
+The label passed in as the second argument changes to the label passed in as the third argument. Hence, in this case, all 3.0 labels become 6.0
 
 Merge all targets except one, creating a dataset with two targets, the focus target and OTHER.
 
